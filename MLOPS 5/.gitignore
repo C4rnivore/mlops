@@ -1,0 +1,11 @@
+__pycache__/
+.venv/
+*.db
+*.log
+*.pkl
+*.run
+mlruns/
+reference.csv
+current.csv
+test.csv
+requests.jsonl

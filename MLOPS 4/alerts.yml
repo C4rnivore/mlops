@@ -1,0 +1,9 @@
+groups:
+  - name: quality
+    rules:
+      - alert: LowF1
+        expr: classifier_f1 < 0.80
+        for: 30s
+        annotations:
+          summary: "F1 ниже 0.80 ({{ $value }})"
+

@@ -1,0 +1,7 @@
+evidently==0.6.7
+pandas<2.3
+numpy<2
+scikit-learn==1.5.2
+prometheus-client
+setuptools<81
+pydantic<2.12
