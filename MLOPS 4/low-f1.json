@@ -1,0 +1,13 @@
+{
+  "labels": {
+    "alertname": "LowF1",
+    "instance": "localhost:8000",
+    "job": "classifier"
+  },
+  "annotations": {
+    "summary": "F1 ниже 0.80 (0.7558139534883721)"
+  },
+  "state": "firing",
+  "activeAt": "2026-12-22T08:20:38.828235156Z",
+  "value": "7.558139534883721e-01"
+}
