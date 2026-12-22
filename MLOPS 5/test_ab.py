@@ -2,6 +2,7 @@ import json
 import shutil
 import uuid
 
+import mlflow
 import pandas as pd
 from scipy.stats import chi2_contingency, ttest_ind
 from sklearn.metrics import (accuracy_score, confusion_matrix, f1_score,
@@ -50,10 +51,22 @@ class ABTest:
         return dict(A=a, B=b, p_t=p_t, p_chi=p_chi, promote=bool(promote))
 
 
+def log_results(report):
+    mlflow.set_experiment(f"{NAME}-ab")
+    for group in ("A", "B"):
+        result = report[group]
+        with mlflow.start_run(run_name=f"{group} - version {result['version']}"):
+            mlflow.log_metrics({key: result[key] for key in
+                                ("accuracy", "precision", "recall", "f1", "auc")})
+            mlflow.log_params({"requests": result["n"], "version": result["version"]})
+            mlflow.log_dict(report, "report.json")
+
+
 if __name__ == "__main__":
     report = ABTest(replay()).analyze()
     with open("report.json", "w") as file:
         json.dump(report, file, indent=2)
+    log_results(report)
     if report["promote"] and int(version("Staging").version) == report["B"]["version"]:
         client.transition_model_version_stage(NAME, str(report["B"]["version"]),
                                               "Production", archive_existing_versions=True)
